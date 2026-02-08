@@ -1,0 +1,33 @@
+# Deep Paper Collection - Default Configuration
+# -----------------------------------------------
+# Configures the Semantic Scholar paper collection pipeline.
+
+# Seed search settings
+search:
+  query: "Survey on Large Language and Reinforcement Learning"
+  seed_limit: 5  # Number of initial seed papers to retrieve
+
+# Collection limits
+collection:
+  max_papers: 1000          # Maximum total papers to collect
+  max_depth: 2              # Maximum recursion depth for references/citations
+  max_ref_citations: 200    # Maximum references/citations to follow per paper
+
+# API settings
+api:
+  base_url: "https://api.semanticscholar.org/graph/v1"
+  fields: "title,authors,abstract,url,tldr,year,venue,references,citations"
+  rate_limit_wait: 10       # Seconds to wait on HTTP 429 responses
+  max_retries: 3            # Maximum retry attempts per request
+
+# Checkpointing
+checkpoint:
+  enabled: true
+  interval: 3               # Save checkpoint every N papers
+  temp_file: "papers_temp.json"
+
+# Output settings
+output:
+  directory: "output"
+  json_file: "papers.json"
+  excel_file: "papers.xlsx"
